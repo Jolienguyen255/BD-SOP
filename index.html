@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMAX BD SOP – Research to Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0f11;
+  --surface: #16181c;
+  --surface2: #1e2128;
+  --surface3: #252830;
+  --border: #2e3038;
+  --border2: #3a3d48;
+  --text: #e8eaf0;
+  --text2: #9498a8;
+  --text3: #6b6f7e;
+  --accent: #4f7cff;
+  --accent2: #3d63db;
+  --green: #2dd98f;
+  --green-bg: #0e2a1e;
+  --green-border: #1a4030;
+  --amber: #f5a623;
+  --amber-bg: #251a08;
+  --amber-border: #3d2a0f;
+  --red: #f05252;
+  --red-bg: #240f0f;
+  --red-border: #3d1a1a;
+  --teal: #22d3ee;
+  --teal-bg: #082028;
+  --teal-border: #0f3040;
+  --purple: #a78bfa;
+  --purple-bg: #1a1230;
+  --purple-border: #2d1f50;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --font: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* LAYOUT */
+.app { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 0 0 2rem;
+}
+
+.sidebar-logo {
+  padding: 1.25rem 1.25rem 1rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.75rem;
+}
+
+.sidebar-logo .brand {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sidebar-logo .subtitle {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 2px;
+}
+
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 0.75rem 1.25rem 0.4rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 1.25rem;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text2);
+  transition: all .15s;
+  border-left: 2px solid transparent;
+}
+
+.nav-item:hover { color: var(--text); background: var(--surface2); }
+.nav-item.active {
+  color: var(--accent);
+  background: rgba(79,124,255,.08);
+  border-left-color: var(--accent);
+  font-weight: 500;
+}
+
+.nav-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--border2);
+  flex-shrink: 0;
+}
+
+.nav-item.active .nav-dot { background: var(--accent); }
+
+/* MAIN */
+.main {
+  flex: 1;
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+.content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 2rem 4rem;
+}
+
+/* PAGE SECTIONS */
+.page { display: none; }
+.page.active { display: block; }
+
+/* TYPOGRAPHY */
+.page-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.page-desc {
+  font-size: 13px;
+  color: var(--text2);
+  margin-bottom: 1.75rem;
+  line-height: 1.5;
+}
+
+/* CARDS */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title .ct-tag {
+  font-size: 11px;
+  font-weight: 400;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--surface3);
+  color: var(--text2);
+}
+
+/* BADGES */
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.badge-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+.badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+.badge-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.badge-blue { background: rgba(79,124,255,.12); color: var(--accent); border: 1px solid rgba(79,124,255,.25); }
+.badge-teal { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-border); }
+.badge-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+
+/* TABS */
+.tab-bar {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  background: var(--surface2);
+  padding: 4px;
+  border-radius: var(--radius);
+}
+
+.tab-btn {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-family: var(--font);
+  font-weight: 500;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all .15s;
+  white-space: nowrap;
+}
+
+.tab-btn:hover { color: var(--text); background: var(--surface3); }
+.tab-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+
+.tab-panel { display: none !important; }
+.page.active .tab-panel.active { display: block !important; }
+
+/* ROW ITEMS */
+.row-list { border-top: 1px solid var(--border); }
+.row-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  align-items: flex-start;
+  line-height: 1.55;
+}
+
+.row-label {
+  color: var(--text3);
+  min-width: 100px;
+  flex-shrink: 0;
+  font-size: 12px;
+  padding-top: 1px;
+}
+
+.row-val { color: var(--text); flex: 1; }
+
+/* GRID */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+/* MINI CARD */
+.mini-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.mini-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.mini-body {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.55;
+}
+
+/* FUNNEL */
+.funnel {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.funnel-step {
+  padding: 14px 10px;
+  text-align: center;
+  background: var(--surface);
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.funnel-step:hover { background: var(--surface2); }
+.funnel-step.f-research { border-top: 2px solid var(--teal); }
+.funnel-step.f-approach { border-top: 2px solid var(--accent); }
+.funnel-step.f-nurture  { border-top: 2px solid var(--green); }
+.funnel-step.f-convert  { border-top: 2px solid var(--amber); }
+
+.funnel-step .fs-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.f-research .fs-label { color: var(--teal); }
+.f-approach .fs-label { color: var(--accent); }
+.f-nurture  .fs-label { color: var(--green); }
+.f-convert  .fs-label { color: var(--amber); }
+
+.funnel-step .fs-time {
+  font-size: 11px;
+  color: var(--text3);
+}
+
+/* STEP LINES */
+.step-line {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+
+.step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.step-num.sn-teal { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-border); }
+.step-num.sn-blue { background: rgba(79,124,255,.12); color: var(--accent); border: 1px solid rgba(79,124,255,.25); }
+.step-num.sn-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.step-num.sn-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+.step-num.sn-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+
+.step-content .st-title { font-size: 13px; font-weight: 600; color: var(--text); }
+.step-content .st-desc { font-size: 12px; color: var(--text2); margin-top: 3px; line-height: 1.55; }
+
+/* WEEKLY GRID */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.day-cell {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px;
+  min-height: 90px;
+}
+
+.day-name {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text3);
+  margin-bottom: 7px;
+}
+
+.day-task {
+  font-size: 11px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.dt-teal { background: var(--teal-bg); color: var(--teal); }
+.dt-blue { background: rgba(79,124,255,.1); color: var(--accent); }
+.dt-green { background: var(--green-bg); color: var(--green); }
+.dt-amber { background: var(--amber-bg); color: var(--amber); }
+.dt-red { background: var(--red-bg); color: var(--red); }
+.dt-gray { background: var(--surface3); color: var(--text2); }
+
+/* SCRIPT BLOCKS */
+.script-section { margin-bottom: 1.5rem; }
+
+.script-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text3);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.script-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.script-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background .15s;
+  gap: 10px;
+}
+
+.script-header:hover { background: var(--surface3); }
+
+.script-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.script-icon {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.script-meta { min-width: 0; }
+.script-title { font-size: 13px; font-weight: 600; color: var(--text); }
+.script-subtitle { font-size: 11px; color: var(--text3); margin-top: 1px; }
+
+.script-chevron {
+  color: var(--text3);
+  font-size: 12px;
+  transition: transform .2s;
+  flex-shrink: 0;
+}
+
+.page.active .script-card.open .script-chevron { transform: rotate(180deg); }
+
+.script-body {
+  display: none;
+  padding: 14px;
+}
+
+.page.active .script-card.open .script-body { display: block; }
+
+.script-section { display: none; }
+.page.active .script-section { display: block; }
+
+.touchpoint-block {
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.touchpoint-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.tp-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tp-channel {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+
+.tp-timing {
+  font-size: 11px;
+  color: var(--text3);
+}
+
+.script-bubble {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.65;
+  font-family: var(--font);
+  margin-bottom: 6px;
+  white-space: pre-wrap;
+}
+
+.script-bubble.green-left { border-left-color: var(--green); }
+.script-bubble.amber-left { border-left-color: var(--amber); }
+.script-bubble.red-left { border-left-color: var(--red); }
+.script-bubble.teal-left { border-left-color: var(--teal); }
+.script-bubble.purple-left { border-left-color: var(--purple); }
+
+.script-note {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* SEARCH */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  margin-bottom: 1.25rem;
+}
+
+.search-icon { color: var(--text3); font-size: 13px; }
+
+.search-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  flex: 1;
+}
+
+.search-input::placeholder { color: var(--text3); }
+
+/* DIVIDER */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.25rem 0;
+}
+
+/* INFO BOX */
+.info-box {
+  background: rgba(79,124,255,.07);
+  border: 1px solid rgba(79,124,255,.2);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #8aabff;
+  margin-bottom: 1rem;
+  line-height: 1.55;
+}
+
+.warn-box {
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--amber);
+  margin-bottom: 1rem;
+  line-height: 1.55;
+}
+
+/* VERTICAL COLORS */
+.vc-auto    { background: var(--teal-bg);   color: var(--teal);   border: 1px solid var(--teal-border); }
+.vc-fmcg    { background: var(--green-bg);  color: var(--green);  border: 1px solid var(--green-border); }
+.vc-health  { background: var(--red-bg);    color: var(--red);    border: 1px solid var(--red-border); }
+.vc-finance { background: var(--amber-bg);  color: var(--amber);  border: 1px solid var(--amber-border); }
+.vc-real    { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+
+.si-auto    { background: var(--teal-bg);   }
+.si-fmcg    { background: var(--green-bg);  }
+.si-health  { background: var(--red-bg);    }
+.si-finance { background: var(--amber-bg);  }
+.si-real    { background: var(--purple-bg); }
+
+/* COPY BUTTON */
+.copy-btn {
+  font-size: 10px;
+  font-family: var(--mono);
+  padding: 3px 8px;
+  background: var(--surface3);
+  border: 1px solid var(--border2);
+  border-radius: 5px;
+  color: var(--text3);
+  cursor: pointer;
+  transition: all .15s;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.copy-btn:hover { background: var(--border); color: var(--text2); }
+.copy-btn.copied { color: var(--green); border-color: var(--green-border); }
+
+/* FREQ PILL */
+.freq-pill {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .sidebar { display: none; }
+  .grid2 { grid-template-columns: 1fr; }
+  .week-grid { grid-template-columns: repeat(3, 1fr); }
+  .funnel { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="brand">PMAX BD</div>
+    <div class="subtitle">Sales SOP · Agency</div>
+  </div>
+
+  <div class="nav-section-label">Quy trình</div>
+  <div class="nav-item active" onclick="showPage('overview')"><span class="nav-dot"></span>Tổng quan SOP</div>
+  <div class="nav-item" onclick="showPage('research')"><span class="nav-dot"></span>1. Research</div>
+  <div class="nav-item" onclick="showPage('approach')"><span class="nav-dot"></span>2. Approach</div>
+  <div class="nav-item" onclick="showPage('nurture')"><span class="nav-dot"></span>3. Nurture</div>
+  <div class="nav-item" onclick="showPage('convert')"><span class="nav-dot"></span>4. Convert</div>
+
+  <div class="nav-section-label">Lịch & Script</div>
+  <div class="nav-item" onclick="showPage('weekly')"><span class="nav-dot"></span>Lịch tuần BD</div>
+  <div class="nav-item" onclick="showPage('scripts')"><span class="nav-dot"></span>Scripts theo Vertical</div>
+
+  <div class="nav-section-label">Playbook</div>
+  <div class="nav-item" onclick="showPage('vertical')"><span class="nav-dot"></span>Vertical Overview</div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+<div class="content">
+
+<!-- ========== OVERVIEW ========== -->
+<div id="page-overview" class="page active">
+  <div class="page-title">BD SOP – Research to Brief</div>
+  <div class="page-desc">Quy trình chuẩn cho team BD của PMAX · Phân tầng theo C/D-level · M-level · E-level · 5 verticals</div>
+
+  <div class="funnel">
+    <div class="funnel-step f-research" onclick="showPage('research')">
+      <div class="fs-label">Research</div>
+      <div class="fs-time">2–3 ngày</div>
+    </div>
+    <div class="funnel-step f-approach" onclick="showPage('approach')">
+      <div class="fs-label">Approach</div>
+      <div class="fs-time">Tuần 1–2</div>
+    </div>
+    <div class="funnel-step f-nurture" onclick="showPage('nurture')">
+      <div class="fs-label">Nurture</div>
+      <div class="fs-time">Tuần 2–6</div>
+    </div>
+    <div class="funnel-step f-convert" onclick="showPage('convert')">
+      <div class="fs-label">Convert</div>
+      <div class="fs-time">Meeting → Brief</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Phân tầng tiếp cận theo Level</div>
+    <div class="row-list">
+      <div class="row-item">
+        <span class="row-label"><span class="badge badge-red">C/D-level</span></span>
+        <span class="row-val">CEO, CMO, Founder, CCO — người quyết định ngân sách. Tiếp cận qua referral, event, LinkedIn cá nhân hoá cao. Tần suất thấp, giá trị cao. <span class="freq-pill badge-red">2x/tuần</span></span>
+      </div>
+      <div class="row-item">
+        <span class="row-label"><span class="badge badge-amber">M-level</span></span>
+        <span class="row-val">Marketing Manager, Brand Manager, Head of Digital — người ảnh hưởng & champion nội bộ. Tiếp cận qua email + LinkedIn + call. Là người dẫn deal. <span class="freq-pill badge-amber">3x/tuần</span></span>
+      </div>
+      <div class="row-item">
+        <span class="row-label"><span class="badge badge-blue">E-level</span></span>
+        <span class="row-val">Executive, Specialist, Coordinator — người thực thi, tìm vendor. Tiếp cận nhanh, nhiều touchpoint, nurture bằng content & case study. <span class="freq-pill badge-blue">4–5x/tuần</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card" style="margin-bottom:0">
+      <div class="card-title">Verticals</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <span class="badge vc-auto">Automotive</span>
+        <span class="badge vc-fmcg">FMCG</span>
+        <span class="badge vc-health">Healthcare</span>
+        <span class="badge vc-finance">Finance</span>
+        <span class="badge vc-real">Real Estate</span>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <div class="card-title">PMAX Solutions</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <span class="badge badge-blue">LeadMAX</span>
+        <span class="badge badge-purple">BrandCom</span>
+        <span class="badge badge-teal">Total Marketing</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== RESEARCH ========== -->
+<div id="page-research" class="page">
+  <div class="page-title">Bước 1 – Research Prospect</div>
+  <div class="page-desc">Trước khi gửi bất kỳ tin nhắn nào. Tier 1: 2–3 ngày · Tier 2: 30–60 phút</div>
+
+  <div class="card">
+    <div class="card-title">4 bước research bắt buộc</div>
+    <div class="step-line">
+      <div class="step-num sn-teal">1</div>
+      <div class="step-content">
+        <div class="st-title">Brand Audit</div>
+        <div class="st-desc">Website, fanpage, TikTok, YouTube. Đánh giá content quality, tần suất đăng, performance. Có đang chạy ads không? Ngân sách ước tính qua Meta Ad Library + SimilarWeb.</div>
+      </div>
+    </div>
+    <div class="step-line">
+      <div class="step-num sn-teal">2</div>
+      <div class="step-content">
+        <div class="st-title">Pain Point Hypothesis</div>
+        <div class="st-desc">Họ đang thiếu gì? Lead volume thấp? Brand awareness yếu? Conversion kém? Đưa ra 1–2 pain point giả thuyết để personalise pitch đầu tiên.</div>
+      </div>
+    </div>
+    <div class="step-line">
+      <div class="step-num sn-teal">3</div>
+      <div class="step-content">
+        <div class="st-title">Map Contact</div>
+        <div class="st-desc">Tìm đúng người: C/D-level (quyết định) → M-level (champion) → E-level (execution). LinkedIn Sales Navigator, trang About, bài PR, trang tuyển dụng.</div>
+      </div>
+    </div>
+    <div class="step-line">
+      <div class="step-num sn-teal">4</div>
+      <div class="step-content">
+        <div class="st-title">PMAX Fit Score (1–5)</div>
+        <div class="st-desc">Chấm điểm: Ngân sách ước tính · Urgency (season/campaign) · Decision maker reachable · Competitive gap. Tổng ≥ 3/5 → ưu tiên approach ngay.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="mini-card">
+      <div class="mini-title" style="color:var(--teal)">Tier 1 – High Priority</div>
+      <div class="mini-body">2–3 ngày research đầy đủ. Viết 1-pager insight. Mang vào pitch đầu tiên. Dành cho enterprise, Q1 prospects.</div>
+    </div>
+    <div class="mini-card">
+      <div class="mini-title" style="color:var(--accent)">Tier 2 – Pipeline Fill</div>
+      <div class="mini-body">30–60 phút. Check ads, fanpage, contact name. Đủ để gửi cold message personalised và qualify.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== APPROACH ========== -->
+<div id="page-approach" class="page">
+  <div class="page-title">Bước 2 – Approach / First Contact</div>
+  <div class="page-desc">Tuần 1–2 · Chiến thuật khác nhau theo từng level</div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'approach','cd')">C/D-level</button>
+    <button class="tab-btn" onclick="switchTab(this,'approach','m')">M-level</button>
+    <button class="tab-btn" onclick="switchTab(this,'approach','e')">E-level</button>
+  </div>
+
+  <div id="approach-cd" class="tab-panel active">
+    <div class="card">
+      <div class="row-list">
+        <div class="row-item"><span class="row-label">Kênh</span><span class="row-val">LinkedIn InMail cá nhân hoá · Referral từ mutual connection · Event networking</span></div>
+        <div class="row-item"><span class="row-label">Tone</span><span class="row-val">Đối tác chiến lược, không phải vendor. Nói về business impact, không nói tính năng.</span></div>
+        <div class="row-item"><span class="row-label">Tần suất</span><span class="row-val">Max 2 touchpoints/tuần đầu. Tôn trọng thời gian. <span class="freq-pill badge-red">2x/tuần</span></span></div>
+        <div class="row-item"><span class="row-label">Output</span><span class="row-val">Intro meeting 20–30 phút</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Message template – C/D-level</div>
+      <div class="script-bubble">Anh/chị [Tên] thân mến,
+
+Tôi thấy [Brand] đang mở rộng sang [segment/kênh mới] – một bước đi rất đúng timing với thị trường hiện tại.
+
+Chúng tôi vừa giúp [case tương tự] tăng [X]% qualified leads trong [Y tháng] mà không tăng ngân sách – bằng cách tái cấu trúc toàn bộ performance funnel.
+
+Anh/chị có 20 phút để nghe không? Tôi không pitch – tôi muốn chia sẻ 2–3 insight cụ thể về [Brand] trước, sau đó mình cùng đánh giá xem có fit không.
+
+Trân trọng,
+[Tên BD]</div>
+      <div class="script-note">💡 Luôn mention tên họ + 1 observation cụ thể về business. Không viết chung chung.</div>
+    </div>
+  </div>
+
+  <div id="approach-m" class="tab-panel">
+    <div class="card">
+      <div class="row-list">
+        <div class="row-item"><span class="row-label">Kênh</span><span class="row-val">LinkedIn + Email cá nhân hoá · Gọi điện nếu đã kết nối trước</span></div>
+        <div class="row-item"><span class="row-label">Tone</span><span class="row-val">Đồng nghiệp ngành. Chia sẻ insight/trend, không bán hàng ngay. Giúp họ trông smart với sếp.</span></div>
+        <div class="row-item"><span class="row-label">Tần suất</span><span class="row-val">3 touchpoints/tuần đầu (LinkedIn → Email → Follow-up) <span class="freq-pill badge-amber">3x/tuần</span></span></div>
+        <div class="row-item"><span class="row-label">Output</span><span class="row-val">Discovery call 30–45 phút · Nhận Brief sơ bộ</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Message template – M-level (LinkedIn)</div>
+      <div class="script-bubble">Hi [Tên],
+
+Mình thấy [Brand] đang chạy campaign [loại campaign] khá interesting trên [platform]. Nhìn vào market share và ad spend, mình có 1–2 góc nhìn muốn share với bạn.
+
+Mình đang làm ở PMAX – agency chuyên về [LeadGen/BrandCom] cho các brand [vertical]. Vừa wrap up một project với [case study tương tự].
+
+Cho mình 15' Zoom để share không? Không pitch, chỉ muốn nghe bạn đang prioritise cái gì cho Q[X] rồi mình xem có góc nào hữu ích không.
+
+[Tên BD]</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Follow-up Email (sau 2 ngày không reply LinkedIn)</div>
+      <div class="script-bubble" style="border-left-color:var(--amber)">Subject: [Brand] + [Vertical trend] – quick share
+
+Hi [Tên],
+
+Mình là [Tên], đã nhắn LinkedIn mấy hôm trước.
+
+Attach đây là case study về [brand tương tự trong vertical] – họ giải quyết bài toán [pain point] trong 3 tháng như thế nào.
+
+Nếu bạn đang face similar challenge, mình nghĩ 15–20 phút chat sẽ worth it.
+
+Reply email này hoặc pick slot: [link lịch]
+
+Cheers,
+[Tên BD] · PMAX</div>
+    </div>
+  </div>
+
+  <div id="approach-e" class="tab-panel">
+    <div class="card">
+      <div class="row-list">
+        <div class="row-item"><span class="row-label">Kênh</span><span class="row-val">Email · LinkedIn · Zalo (nếu có số) · Form liên hệ website</span></div>
+        <div class="row-item"><span class="row-label">Tone</span><span class="row-val">Nhanh, tiện lợi. Cung cấp giá trị ngay: deck, case study, checklist. Giúp họ có ammo trình sếp.</span></div>
+        <div class="row-item"><span class="row-label">Tần suất</span><span class="row-val">4–5 touchpoints/tuần đầu, multi-channel <span class="freq-pill badge-blue">4–5x/tuần</span></span></div>
+        <div class="row-item"><span class="row-label">Output</span><span class="row-val">Brief call · Giúp họ draft brief nếu cần · Escalate lên M-level</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Email template – E-level (Cold)</div>
+      <div class="script-bubble" style="border-left-color:var(--accent)">Subject: Case study [Vertical] – [X]% leads tăng trong 60 ngày
+
+Hi [Tên],
+
+Mình là [BD Name] từ PMAX – agency performance marketing.
+
+Attach đây là case study về [brand tương tự] trong ngành [vertical] – họ tăng [X]% lượt [booking/lead/inquiry] trong 60 ngày với ngân sách tương đương.
+
+Nếu [Brand] đang có kế hoạch campaign Q[X], mình nghĩ mình có thể giúp ích.
+
+Bạn có muốn mình book 30' brief call không? Mình có thể flex theo lịch của bạn.
+
+[Tên BD] · PMAX · [SĐT]</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== NURTURE ========== -->
+<div id="page-nurture" class="page">
+  <div class="page-title">Bước 3 – Nurture</div>
+  <div class="page-desc">Tuần 2–6 · Duy trì top-of-mind · Xây trust · Không bị spam</div>
+
+  <div class="warn-box">⚠ Rule số 1: Mỗi touchpoint phải mang VALUE – insight, case study, data mới, trigger event. Không follow up rỗng kiểu "anh/chị có xem email chưa?"</div>
+
+  <div class="card">
+    <div class="card-title">3 nguyên tắc Nurture</div>
+    <div class="step-line">
+      <div class="step-num sn-green">1</div>
+      <div class="step-content">
+        <div class="st-title">Value first, sell second</div>
+        <div class="st-desc">Mỗi message phải trả lời: "Cái này giúp ích gì cho họ ngay lúc này?" Nếu không trả lời được → đừng gửi.</div>
+      </div>
+    </div>
+    <div class="step-line">
+      <div class="step-num sn-green">2</div>
+      <div class="step-content">
+        <div class="st-title">Theo dõi trigger events</div>
+        <div class="st-desc">Brand launch mới · Campaign thất bại (drop sharply) · Thay đổi nhân sự · Kết quả kinh doanh công khai · Mùa cao điểm ngành đang đến.</div>
+      </div>
+    </div>
+    <div class="step-line">
+      <div class="step-num sn-green">3</div>
+      <div class="step-content">
+        <div class="st-title">Personalise liên tục</div>
+        <div class="st-desc">Nhắc lại context từ lần nói trước. Cập nhật theo diễn biến mới của brand. Không copy-paste cùng 1 template cho mọi người.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'nurture','cdn')">C/D-level</button>
+    <button class="tab-btn" onclick="switchTab(this,'nurture','mn')">M-level</button>
+    <button class="tab-btn" onclick="switchTab(this,'nurture','en')">E-level</button>
+  </div>
+
+  <div id="nurture-cdn" class="tab-panel active">
+    <div class="card">
+      <div class="row-list">
+        <div class="row-item"><span class="row-label">Tần suất</span><span class="row-val">1 touchpoint/2 tuần <span class="freq-pill badge-green">Bi-weekly</span></span></div>
+        <div class="row-item"><span class="row-label">Kênh</span><span class="row-val">LinkedIn comment · WhatsApp/Zalo cá nhân (nếu warm) · Email ngắn</span></div>
+        <div class="row-item"><span class="row-label">Content</span><span class="row-val">Industry report · Benchmark ngành · Insight từ PMAX về trend liên quan business của họ</span></div>
+        <div class="row-item"><span class="row-label">Lưu ý</span><span class="row-val">Không push meeting. Để họ pull. Mục tiêu là build relationship dài hạn, không phải close deal tuần này.</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Nurture message – C/D-level</div>
+      <div class="script-bubble">Anh/chị [Tên],
+
+Vừa đọc báo cáo [tên báo cáo/nguồn] về [chủ đề liên quan ngành của họ].
+
+Có 1 insight thú vị: [dẫn insight ngắn gọn, 1–2 câu]. Nhìn vào direction của [Brand], mình nghĩ đây là một góc đáng chú ý cho H[X] này.
+
+Nếu anh/chị muốn, mình có thể tổng hợp thêm. Không cần meeting – chỉ forward qua email cũng được.
+
+[Tên BD]</div>
+      <div class="script-note">💡 Gửi sau trigger: brand của họ vừa ra product mới, vừa có press release, hoặc ngành vừa có news lớn.</div>
+    </div>
+  </div>
+
+  <div id="nurture-mn" class="tab-panel">
+    <div class="card">
+      <div class="row-list">
+        <div class="row-item"><span class="row-label">Tần suất</span><span class="row-val">1–2 touchpoints/tuần <span class="freq-pill badge-amber">Weekly</span></span></div>
+        <div class="row-item"><span class="row-label">Kênh</span><span class="row-val">Email (case study, deck ngắn) · LinkedIn share insight · Follow-up sau trigger event</span></div>
+        <div class="row-item"><span class="row-label">Content</span><span class="row-val">Case study vertical tương tự · Campaign benchmark · Platform update liên quan</span></div>
+        <div class="row-item"><span class="row-label">Lưu ý</span><span class="row-val">Đặt câu hỏi mở để qualify: "Brief Q[X] của bạn đang focus vào LeadGen hay Brand Awareness?"</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Nurture email – M-level (Value touch)</div>
+      <div class="script-bubble" style="border-left-color:var(--amber)">Subject: Benchmark [Vertical] Q[X] – bạn có muốn xem không?
+
+Hi [Tên],
+
+Mình vừa compile benchmark data về [loại campaign/metric] trong ngành [vertical] từ 12 brands mà PMAX đang chạy.
+
+Kết quả khá interesting – đặc biệt là [1 stat gây chú ý, vd: "CPA test drive giảm 38% khi chuyển từ lead form sang landing page"].
+
+Bạn có muốn mình gửi full report không? Hoặc nếu bạn đang plan Q[X], mình nghĩ có 2–3 điểm sẽ directly applicable.
+
+[Tên BD]</div>
+    </div>
+  </div>
+
+  <div id="nurture-en" class="tab-panel">
+    <div class="card">
+      <div class="row-list">
+        <div class="row-item"><span class="row-label">Tần suất</span><span class="row-val">2–3 touchpoints/tuần <span class="freq-pill badge-blue">2–3x/tuần</span></span></div>
+        <div class="row-item"><span class="row-label">Kênh</span><span class="row-val">Email · Zalo · LinkedIn DM · Share template/tool miễn phí</span></div>
+        <div class="row-item"><span class="row-label">Content</span><span class="row-val">Case study · Brief template · Checklist campaign · So sánh platform</span></div>
+        <div class="row-item"><span class="row-label">Lưu ý</span><span class="row-val">Giúp họ có ammo đi pitch sếp. "Mình có thể giúp bạn draft brief để trình lên manager không?"</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Nurture message – E-level (Ammo builder)</div>
+      <div class="script-bubble" style="border-left-color:var(--accent)">Hi [Tên],
+
+Mình share bạn brief template mà team PMAX hay dùng khi làm việc với [vertical] – nó có sẵn các mục để trình lên manager dễ hơn.
+
+[Link / Attach]
+
+Nếu bạn muốn mình fill vào phần benchmark/data cho [Brand] cụ thể trước khi bạn submit lên – mình làm được trong 1 ngày.
+
+Bạn có đang cần cái này cho Q[X] không?
+
+[Tên BD]</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CONVERT ========== -->
+<div id="page-convert" class="page">
+  <div class="page-title">Bước 4 – Convert</div>
+  <div class="page-desc">Khi đã có intent signal rõ ràng → Meeting → Brief → Proposal → Contract</div>
+
+  <div class="grid2" style="margin-bottom:1rem">
+    <div class="mini-card">
+      <div class="mini-title" style="color:var(--green)">✓ Green signal – chuyển sang Convert</div>
+      <div class="mini-body">Hỏi về giá · Yêu cầu case study cụ thể · Giới thiệu thêm người trong team · Hỏi về timeline triển khai</div>
+    </div>
+    <div class="mini-card">
+      <div class="mini-title" style="color:var(--red)">✗ Chưa sẵn sàng – tiếp tục Nurture</div>
+      <div class="mini-body">Chỉ "xem cho biết" · Chưa có budget · Decision maker chưa involved · Đang trong hợp đồng agency khác</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">5 bước Convert</div>
+    <div class="step-line">
+      <div class="step-num sn-amber">1</div>
+      <div class="step-content">
+        <div class="st-title">Discovery meeting (30–45 phút)</div>
+        <div class="st-desc">Hỏi: Mục tiêu kinh doanh Q[X] · Ngân sách ước tính · Decision maker & timeline · Đang làm với ai. Xác nhận pain point từ research.</div>
+      </div>
+    </div>
+    <div class="step-line">
+      <div class="step-num sn-amber">2</div>
+      <div class="step-content">
+        <div class="st-title">Send follow-up recap trong 24h</div>
+        <div class="st-desc">Email tóm tắt nhu cầu + gợi ý sơ bộ hướng giải quyết của PMAX. Đặt lịch brief call tiếp theo.</div>
+      </div>
+    </div>
+    <div class="step-line">
+      <div class="step-num sn-amber">3</div>
+      <div class="step-content">
+        <div class="st-title">Brief call (60 phút)</div>
+        <div class="st-desc">Thu thập brief đầy đủ: KPIs · Budget range · Target audience · Timeline · Hiện trạng digital. Nếu chưa có brief → dùng PMAX brief template, điền cùng client.</div>
+      </div>
+    </div>
+    <div class="step-line">
+      <div class="step-num sn-amber">4</div>
+      <div class="step-content">
+        <div class="st-title">Proposal presentation (3–5 ngày sau brief)</div>
+        <div class="st-desc">Pitch deck tuỳ chỉnh: LeadMAX hoặc BrandCom · Case study vertical · Pricing sơ bộ · Next steps rõ ràng. Confirm: "Anh/chị cần trình lên cấp trên trước hay ký ngay?"</div>
+      </div>
+    </div>
+    <div class="step-line">
+      <div class="step-num sn-amber">5</div>
+      <div class="step-content">
+        <div class="st-title">Follow-up post-pitch</div>
+        <div class="st-desc">Ngày 3: Check status. Tuần 1: Gửi thêm social proof. Tuần 2: Offer revised scope hoặc pilot. Không reply → gửi "break-up email" để trigger phản hồi.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Break-up email template</div>
+    <div class="script-bubble" style="border-left-color:var(--red)">Subject: Lần cuối từ phía mình – [Brand] + PMAX
+
+Hi [Tên],
+
+Mình đã follow up vài lần mà chưa nhận được phản hồi – hoàn toàn hiểu, lịch ai cũng bận.
+
+Mình sẽ không tiếp tục làm phiền nữa sau email này. Chỉ muốn nói: nếu timing chưa phù hợp, không sao cả – mình ở đây khi [Brand] sẵn sàng.
+
+Nếu có cập nhật gì từ phía bạn – dù là "chưa phải lúc" hay "hãy liên hệ lại Q[X+1]" – mình sẽ rất appreciate nếu bạn reply một dòng ngắn.
+
+Cảm ơn bạn đã dành thời gian trước đây.
+
+[Tên BD]</div>
+    <div class="script-note">💡 Break-up email có tỷ lệ reply cao nhất trong chuỗi follow-up. Tone chân thật, không bán hàng.</div>
+  </div>
+</div>
+
+<!-- ========== WEEKLY ========== -->
+<div id="page-weekly" class="page">
+  <div class="page-title">Lịch hoạt động BD hàng tuần</div>
+  <div class="page-desc">Phân bổ thời gian theo từng level · Đảm bảo pipeline luôn active</div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'weekly','wcd')">C/D-level</button>
+    <button class="tab-btn" onclick="switchTab(this,'weekly','wm')">M-level</button>
+    <button class="tab-btn" onclick="switchTab(this,'weekly','we')">E-level</button>
+  </div>
+
+  <div id="weekly-wcd" class="tab-panel active">
+    <div class="week-grid">
+      <div class="day-cell">
+        <div class="day-name">Thứ 2</div>
+        <div class="day-task dt-teal">Scan LinkedIn activity C-level targets</div>
+        <div class="day-task dt-gray">Identify trigger event mới</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-name">Thứ 3</div>
+        <div class="day-task dt-blue">Gửi LinkedIn InMail (max 2–3)</div>
+        <div class="day-task dt-gray">Personalise từng message</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-name">Thứ 4</div>
+        <div class="day-task dt-gray">Nurture: comment/react post target</div>
+        <div class="day-task dt-teal">Xây mutual connection nếu cần</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-name">Thứ 5</div>
+        <div class="day-task dt-amber">Meeting nếu có</div>
+        <div class="day-task dt-gray">Chuẩn bị deck cá nhân hoá</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-name">Thứ 6</div>
+        <div class="day-task dt-gray">CRM update</div>
+        <div class="day-task dt-gray">Research prospect tuần sau</div>
+      </div>
+    </div>
+    <div class="mini-card">
+      <div class="mini-title">KPI tuần – C/D-level</div>
+      <div class="mini-body">3–5 InMail gửi · 1 new warm connection · 1 meeting (nếu đang trong pipeline) · 0 cold generic spam</div>
+    </div>
+  </div>
+
+  <div id="weekly-wm" class="tab-panel">
+    <div class="week-grid">
+      <div class="day-cell">
+        <div class="day-name">Thứ 2</div>
+        <div class="day-task dt-blue">Review pipeline M-level</div>
+        <div class="day-task dt-teal">Send weekly insight email</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-name">Thứ 3</div>
+        <div class="day-task dt-amber">Cold approach: 5–8 email + LinkedIn</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-name">Thứ 4</div>
+        <div class="day-task dt-amber">Discovery call slot</div>
+        <div class="day-task dt-gray">Follow-up warm leads</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-name">Thứ 5</div>
+        <div class="day-task dt-amber">Gửi case study / deck nurture</div>
+        <div class="day-task dt-gray">Qualify: hỏi brief Q tiếp</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-name">Thứ 6</div>
+        <div class="day-task dt-gray">CRM update</div>
+        <div class="day-task dt-gray">Recap + plan tuần sau</div>
+      </div>
+    </div>
+    <div class="mini-card">
+      <div class="mini-title">KPI tuần – M-level</div>
+      <div class="mini-body">10–15 outreach · 3–5 reply · 1–2 meeting booked · 1 brief nhận (nếu hot lead)</div>
+    </div>
+  </div>
+
+  <div id="weekly-we" class="tab-panel">
+    <div class="week-grid">
+      <div class="day-cell">
+        <div class="day-name">Thứ 2</div>
+        <div class="day-task dt-red">Batch 1: Email + LinkedIn (10–15)</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-name">Thứ 3</div>
+        <div class="day-task dt-red">Follow-up replies + Zalo</div>
+        <div class="day-task dt-blue">Brief call (nếu có)</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-name">Thứ 4</div>
+        <div class="day-task dt-red">Batch 2: 10–15 outreach mới</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-name">Thứ 5</div>
+        <div class="day-task dt-gray">Nurture: content, case study</div>
+        <div class="day-task dt-amber">Qualify → push to M-level track</div>
+      </div>
+      <div class="day-cell">
+        <div class="day-name">Thứ 6</div>
+        <div class="day-task dt-gray">CRM update</div>
+        <div class="day-task dt-amber">Escalate hot lead</div>
+      </div>
+    </div>
+    <div class="mini-card">
+      <div class="mini-title">KPI tuần – E-level</div>
+      <div class="mini-body">20–30 outreach · 5–8 reply · 2–3 brief call · 1 person escalated to M-level track</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SCRIPTS ========== -->
+<div id="page-scripts" class="page">
+  <div class="page-title">Scripts theo Vertical × Touchpoint</div>
+  <div class="page-desc">Click vào từng vertical để mở script đã customise sẵn theo từng giai đoạn</div>
+
+  <div class="search-bar">
+    <span class="search-icon">🔍</span>
+    <input type="text" class="search-input" placeholder="Tìm script... (vd: automotive, brief call, nurture...)" oninput="filterScripts(this.value)">
+  </div>
+
+  <div id="scripts-container">
+
+    <!-- ============ AUTOMOTIVE ============ -->
+    <div class="script-section" data-vertical="auto">
+      <div class="script-section-title"><span class="badge vc-auto">Automotive</span> &nbsp;· Test drive leads · EV/SUV brand awareness · Showroom traffic</div>
+
+      <div class="script-card" data-tags="auto approach cold linkedin">
+        <div class="script-header" onclick="toggleScript(this)">
+          <div class="script-header-left">
+            <div class="script-icon si-auto">🚗</div>
+            <div class="script-meta">
+              <div class="script-title">Cold approach – LinkedIn InMail (C/D-level)</div>
+              <div class="script-subtitle">CMO / Marketing Director · Lần đầu tiếp xúc</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge vc-auto">Auto</span>
+            <span class="badge badge-red">C-level</span>
+            <span class="script-chevron">▼</span>
+          </div>
+        </div>
+        <div class="script-body">
+          <div class="touchpoint-block">
+            <div class="tp-label">
+              <span class="tp-channel vc-auto">LinkedIn InMail</span>
+              <span class="tp-timing">Tuần 1 · Touchpoint 1</span>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:8px">
+              <div class="script-bubble teal-left" style="flex:1">Anh/chị [Tên] thân mến,
+
+Tôi chú ý [Brand] vừa ra mắt [model mới / campaign] – một move rất đúng timing khi EV market đang tăng nhanh.
+
+Điều thú vị là CPA test drive trong ngành automotive đang tăng 30–40% YoY trên hầu hết brands – nhưng chúng tôi vừa giúp một brand [segment tương tự] giảm CPA xuống 42% trong Q[X] bằng cách kết hợp Meta Lead Ads + YouTube BrandLift + retargeting showroom visitor.
+
+Anh/chị có 20 phút để nghe cách chúng tôi làm không? Tôi không pitch trước – tôi muốn share đủ context để anh/chị tự đánh giá xem có applicable không.
+
+Trân trọng,
+[Tên BD] · PMAX</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+            <div class="script-note">💡 Trigger: brand vừa launch model mới, hoặc competitor vừa chạy campaign lớn.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="script-card" data-tags="auto approach email m-level">
+        <div class="script-header" onclick="toggleScript(this)">
+          <div class="script-header-left">
+            <div class="script-icon si-auto">🚗</div>
+            <div class="script-meta">
+              <div class="script-title">Cold email – M-level (Digital/Performance Manager)</div>
+              <div class="script-subtitle">Gửi kèm case study · Yêu cầu brief call</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge vc-auto">Auto</span>
+            <span class="badge badge-amber">M-level</span>
+            <span class="script-chevron">▼</span>
+          </div>
+        </div>
+        <div class="script-body">
+          <div class="touchpoint-block">
+            <div class="tp-label">
+              <span class="tp-channel vc-auto">Email</span>
+              <span class="tp-timing">Tuần 1 · Touchpoint 2</span>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:8px">
+              <div class="script-bubble teal-left" style="flex:1">Subject: [Brand] test drive leads – case study automotive Q[X]
+
+Hi [Tên],
+
+Mình là [BD Name] từ PMAX – agency performance marketing.
+
+Mình attach case study về [brand auto tương tự] – họ chạy combo Meta LeadAds + GDN retargeting + landing page A/B test và giảm CPL test drive từ [X] xuống [Y] trong 8 tuần.
+
+Câu hỏi nhanh: [Brand] đang tối ưu CPA ở channel nào là khó nhất hiện tại? Meta, GG, hay TikTok?
+
+Nếu bạn muốn deep dive hơn, mình book 30' call được không? Mình có thể share benchmark cụ thể theo model segment của bạn.
+
+[Tên BD] · PMAX · [SĐT / Lịch]</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="script-card" data-tags="auto nurture trigger event">
+        <div class="script-header" onclick="toggleScript(this)">
+          <div class="script-header-left">
+            <div class="script-icon si-auto">🚗</div>
+            <div class="script-meta">
+              <div class="script-title">Nurture – Trigger event (sau model launch / campaign mới)</div>
+              <div class="script-subtitle">M-level / E-level · Value touch</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge vc-auto">Auto</span>
+            <span class="badge badge-green">Nurture</span>
+            <span class="script-chevron">▼</span>
+          </div>
+        </div>
+        <div class="script-body">
+          <div class="touchpoint-block">
+            <div class="tp-label">
+              <span class="tp-channel vc-auto">Email / Zalo</span>
+              <span class="tp-timing">Sau khi brand launch campaign · Tuần 3–4</span>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:8px">
+              <div class="script-bubble teal-left" style="flex:1">Hi [Tên],
+
+Mình thấy [Brand] vừa launch campaign [tên] – creative khá strong.
+
+Mình vừa pull data từ một số brands chạy cùng objectives – có 2 điểm thú vị:
+• [Observation 1 từ Meta Ad Library hoặc benchmark]
+• [Observation 2 – cơ hội tối ưu]
+
+Không cần meeting ngay – chỉ muốn share để bạn có thêm context.
+
+Nếu bạn đang review performance sau 2 tuần launch và muốn benchmark thêm, mình có thể support.
+
+[Tên BD]</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+            <div class="script-note">💡 Điền [Observation] bằng data thật từ Meta Ad Library, SimilarWeb hoặc benchmark internal của PMAX.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="script-card" data-tags="auto convert brief call">
+        <div class="script-header" onclick="toggleScript(this)">
+          <div class="script-header-left">
+            <div class="script-icon si-auto">🚗</div>
+            <div class="script-meta">
+              <div class="script-title">Brief call script – Automotive LeadGen</div>
+              <div class="script-subtitle">60 phút · Các câu hỏi thu thập brief</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge vc-auto">Auto</span>
+            <span class="badge badge-amber">Brief Call</span>
+            <span class="script-chevron">▼</span>
+          </div>
+        </div>
+        <div class="script-body">
+          <div class="touchpoint-block">
+            <div class="tp-label"><span class="tp-channel vc-auto">Brief Call · 60 phút</span></div>
+            <div class="script-bubble teal-left">OPENING (5 phút):
+"Mình đã nghe qua context từ lần trước – hôm nay mình muốn đi sâu hơn để đảm bảo proposal mình đưa ra là relevant nhất có thể. Okay không nếu mình hỏi khá cụ thể?"
+
+OBJECTIVE (10 phút):
+• "Model nào [Brand] đang prioritise nhất trong H[X] này?"
+• "KPI chính là gì – test drive booked, showroom visit, hay VDP view online?"
+• "Bạn đang measure CPA ở bước nào trong funnel?"
+
+BUDGET & TIMELINE (10 phút):
+• "Ngân sách digital dự kiến cho campaign này là trong range nào?"
+• "Timeline bắt đầu chạy là khi nào? Có deadline cứng không (launch event, model availability)?"
+• "Ai là người approve final budget – bạn hay cần qua Director/CMO?"
+
+CURRENT STATE (15 phút):
+• "Bạn đang chạy với agency hay in-house? Phần nào muốn externalize?"
+• "Platform nào đang deliver tốt nhất? Vấn đề chính là gì hiện tại?"
+• "Landing page / CRM hiện tại như thế nào – có support cho lead routing không?"
+
+CLOSE (5 phút):
+"Để mình confirm lại: [tóm tắt KPI / budget / timeline]. Mình sẽ gửi proposal trong [X ngày]. Anh/chị muốn có mặt ai trong buổi present proposal?"</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ FMCG ============ -->
+    <div class="script-section" data-vertical="fmcg">
+      <div class="script-section-title"><span class="badge vc-fmcg">FMCG</span> &nbsp;· Brand building · TikTok commerce · Multi-channel measurement</div>
+
+      <div class="script-card" data-tags="fmcg approach linkedin c-level">
+        <div class="script-header" onclick="toggleScript(this)">
+          <div class="script-header-left">
+            <div class="script-icon si-fmcg">🛒</div>
+            <div class="script-meta">
+              <div class="script-title">Cold approach – CMO/Brand Director</div>
+              <div class="script-subtitle">LinkedIn InMail · Góc Total Marketing</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge vc-fmcg">FMCG</span>
+            <span class="badge badge-red">C-level</span>
+            <span class="script-chevron">▼</span>
+          </div>
+        </div>
+        <div class="script-body">
+          <div class="touchpoint-block">
+            <div class="tp-label"><span class="tp-channel vc-fmcg">LinkedIn InMail</span><span class="tp-timing">Tuần 1 · Touchpoint 1</span></div>
+            <div style="display:flex;align-items:flex-start;gap:8px">
+              <div class="script-bubble green-left" style="flex:1">Chị [Tên] thân mến,
+
+Brands FMCG đang đứng trước bài toán rất thực: TikTok Shop tăng volume nhưng margin co lại, trong khi brand equity dài hạn không ai đo được.
+
+Chúng tôi đang làm việc với [X] brands FMCG Việt Nam về bài toán Total Marketing – không phân tách "brand" và "performance" như hai silo, mà đo contribution thực của từng touchpoint vào revenue.
+
+Chị có thể cho tôi 20 phút không? Không phải để pitch – mà để nghe xem [Brand] đang đo marketing ROI như thế nào, và tôi share lại một vài cách tiếp cận mà brands tương tự đang làm.
+
+[Tên BD] · PMAX</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="script-card" data-tags="fmcg nurture email benchmark">
+        <div class="script-header" onclick="toggleScript(this)">
+          <div class="script-header-left">
+            <div class="script-icon si-fmcg">🛒</div>
+            <div class="script-meta">
+              <div class="script-title">Nurture email – Brand/Media Manager (M-level)</div>
+              <div class="script-subtitle">Tết campaign planning · Benchmark H2</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge vc-fmcg">FMCG</span>
+            <span class="badge badge-green">Nurture</span>
+            <span class="script-chevron">▼</span>
+          </div>
+        </div>
+        <div class="script-body">
+          <div class="touchpoint-block">
+            <div class="tp-label"><span class="tp-channel vc-fmcg">Email</span><span class="tp-timing">Tháng 10–11 · Trước Tết planning</span></div>
+            <div style="display:flex;align-items:flex-start;gap:8px">
+              <div class="script-bubble green-left" style="flex:1">Subject: FMCG Tết benchmark 2024 – [Brand] có muốn xem không?
+
+Hi [Tên],
+
+Mình vừa wrap up phân tích Tết campaign data từ [X] brands FMCG – có một số insight khá counterintuitive:
+
+• Brands đầu tư vào Brand Recall trước Tết 6 tuần có CPS thấp hơn 28% so với brands chỉ đẩy performance trong 2 tuần cuối
+• TikTok seeding kết hợp paid đang cho CPM thấp hơn Facebook 35% với target 25–35 female
+
+Nếu bạn đang plan Tết campaign cho [Brand], mình nghĩ 30' review cùng nhau sẽ worth it.
+
+[Tên BD]</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+          </div>
+          <div class="touchpoint-block">
+            <div class="tp-label"><span class="tp-channel vc-fmcg">Follow-up Zalo</span><span class="tp-timing">3 ngày sau nếu không reply email</span></div>
+            <div style="display:flex;align-items:flex-start;gap:8px">
+              <div class="script-bubble green-left" style="flex:1">Hi [Tên], mình [BD Name] từ PMAX – vừa gửi email về Tết benchmark cho FMCG. Bạn có nhận được chưa? Muốn share thêm vài slide vì thấy khá relevant với [Brand]. 🙏</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="script-card" data-tags="fmcg convert brief call">
+        <div class="script-header" onclick="toggleScript(this)">
+          <div class="script-header-left">
+            <div class="script-icon si-fmcg">🛒</div>
+            <div class="script-meta">
+              <div class="script-title">Brief call – FMCG BrandCom / Total Marketing</div>
+              <div class="script-subtitle">Câu hỏi thu thập brief · Focus measurement</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge vc-fmcg">FMCG</span>
+            <span class="badge badge-amber">Brief Call</span>
+            <span class="script-chevron">▼</span>
+          </div>
+        </div>
+        <div class="script-body">
+          <div class="touchpoint-block">
+            <div class="tp-label"><span class="tp-channel vc-fmcg">Brief Call · 60 phút</span></div>
+            <div class="script-bubble green-left">BRAND CONTEXT:
+• "Brand [tên] đang ở giai đoạn nào – growing, defending, hay repositioning?"
+• "Target audience chính là ai? Có phân segment theo channel không?"
+• "KPI brand quan trọng nhất hiện tại: Awareness, TOM, Brand Love, hay Consideration?"
+
+MARKETING MIX:
+• "Budget split hiện tại giữa ATL (TV, OOH) và digital là bao nhiêu?"
+• "TikTok Shop đang chiếm % doanh thu thế nào? Có conflict với brand positioning không?"
+• "Agency hiện tại đang phụ trách phần nào? Bạn muốn thêm hay thay thế?"
+
+MEASUREMENT GAP:
+• "Bạn đang measure brand campaign như thế nào? Brand lift survey, hay chỉ dựa vào sales data?"
+• "Vấn đề lớn nhất trong việc chứng minh ROI marketing với CFO/CEO là gì?"
+
+NEXT CAMPAIGN:
+• "Campaign tiếp theo là gì? Timeline từ bao giờ?"
+• "Budget range dự kiến? Cần align với regional/global không?"
+• "Decision maker cuối cùng là ai – bạn hay Regional Marketing?"</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ HEALTHCARE ============ -->
+    <div class="script-section" data-vertical="health">
+      <div class="script-section-title"><span class="badge vc-health">Healthcare</span> &nbsp;· Clinic booking leads · Compliant content · Chuỗi phòng khám / bệnh viện tư</div>
+
+      <div class="script-card" data-tags="health approach email ceo">
+        <div class="script-header" onclick="toggleScript(this)">
+          <div class="script-header-left">
+            <div class="script-icon si-health">🏥</div>
+            <div class="script-meta">
+              <div class="script-title">Cold approach – CEO/COO chuỗi clinic</div>
+              <div class="script-subtitle">Email · Góc booking lead + compliance</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge vc-health">Health</span>
+            <span class="badge badge-red">C-level</span>
+            <span class="script-chevron">▼</span>
+          </div>
+        </div>
+        <div class="script-body">
+          <div class="touchpoint-block">
+            <div class="tp-label"><span class="tp-channel vc-health">Email</span><span class="tp-timing">Tuần 1 · Touchpoint 1</span></div>
+            <div style="display:flex;align-items:flex-start;gap:8px">
+              <div class="script-bubble red-left" style="flex:1">Subject: [Brand Clinic] – tăng booking online trong khi vẫn tuân thủ quảng cáo y tế
+
+Anh/chị [Tên] thân mến,
+
+Quảng cáo y tế tại Việt Nam đang bị siết mạnh – nhiều chuỗi clinic đang mất leads vì tài khoản quảng cáo bị ban hoặc nội dung vi phạm quy định Bộ Y tế.
+
+Chúng tôi vừa giúp [chuỗi clinic tương tự] tăng [X]% lượt booking online trong 60 ngày – với 100% nội dung tuân thủ guideline quảng cáo y tế và không có tài khoản nào bị phạt.
+
+Tôi muốn share cách tiếp cận này với anh/chị trong 20 phút. Anh/chị có thể cho tôi lịch vào [thứ X] không?
+
+Trân trọng,
+[Tên BD] · PMAX</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+            <div class="script-note">💡 Đây là hook mạnh nhất với Healthcare: compliance + booking lead cùng lúc.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="script-card" data-tags="health nurture marketing manager">
+        <div class="script-header" onclick="toggleScript(this)">
+          <div class="script-header-left">
+            <div class="script-icon si-health">🏥</div>
+            <div class="script-meta">
+              <div class="script-title">Nurture – Marketing Manager clinic</div>
+              <div class="script-subtitle">Share checklist compliant content · Tuần 3–4</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge vc-health">Health</span>
+            <span class="badge badge-green">Nurture</span>
+            <span class="script-chevron">▼</span>
+          </div>
+        </div>
+        <div class="script-body">
+          <div class="touchpoint-block">
+            <div class="tp-label"><span class="tp-channel vc-health">Email + LinkedIn</span><span class="tp-timing">Tuần 3–4</span></div>
+            <div style="display:flex;align-items:flex-start;gap:8px">
+              <div class="script-bubble red-left" style="flex:1">Hi [Tên],
+
+Mình vừa compile checklist "quảng cáo y tế không bị vi phạm" dựa trên Nghị định 38 + thực tế case của clients.
+
+Đây là những điểm hay bị miss nhất:
+✓ Không được claim "chữa khỏi", "100% hiệu quả"
+✓ Phải có số GPQC trong nội dung (hoặc landing page)
+✓ Không dùng hình ảnh bệnh nhân "before/after" không có chứng nhận
+
+Mình gửi full checklist (1 trang) nếu bạn muốn – team content và media có thể dùng ngay.
+
+[Tên BD]</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="script-card" data-tags="health convert brief call booking">
+        <div class="script-header" onclick="toggleScript(this)">
+          <div class="script-header-left">
+            <div class="script-icon si-health">🏥</div>
+            <div class="script-meta">
+              <div class="script-title">Brief call – Healthcare LeadGen (Booking optimization)</div>
+              <div class="script-subtitle">Câu hỏi thu thập brief clinic</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge vc-health">Health</span>
+            <span class="badge badge-amber">Brief Call</span>
+            <span class="script-chevron">▼</span>
+          </div>
+        </div>
+        <div class="script-body">
+          <div class="touchpoint-block">
+            <div class="tp-label"><span class="tp-channel vc-health">Brief Call · 60 phút</span></div>
+            <div class="script-bubble red-left">DỊCH VỤ & MỤC TIÊU:
+• "Dịch vụ nào đang muốn push leads nhiều nhất? (thẩm mỹ, nha khoa, khám tổng quát, specialty?)"
+• "KPI chính: số lượt booking, show-up rate, hay revenue per patient?"
+• "Hiện tại tỷ lệ lead-to-booking là bao nhiêu? Bottleneck ở đâu – lead chất lượng hay tư vấn viên?"
+
+COMPLIANCE & PLATFORM:
+• "Bạn có GPQC không? Đang quảng cáo trên platform nào?"
+• "Tài khoản quảng cáo có từng bị phạt / bị ban không?"
+• "CRM hiện tại là gì – có auto-assign lead cho tư vấn viên không?"
+
+PATIENT JOURNEY:
+• "Patient journey từ thấy ads đến đặt lịch hiện tại là bao nhiêu bước?"
+• "Tỷ lệ drop-off lớn nhất ở đâu – Landing page, form, hay gọi điện confirm?"
+
+BUDGET & SCALE:
+• "Ngân sách digital marketing hiện tại là bao nhiêu/tháng?"
+• "Đang chạy với agency hay in-house? Muốn add thêm hay thay thế?"
+• "Nếu CPL giảm 30%, bạn sẵn sàng scale budget thêm không?"</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ FINANCE ============ -->
+    <div class="script-section" data-vertical="finance">
+      <div class="script-section-title"><span class="badge vc-finance">Finance</span> &nbsp;· Lead quality · Anti-fraud · Fintech vs Bank · Insurance</div>
+
+      <div class="script-card" data-tags="finance approach linkedin head-of-digital">
+        <div class="script-header" onclick="toggleScript(this)">
+          <div class="script-header-left">
+            <div class="script-icon si-finance">💳</div>
+            <div class="script-meta">
+              <div class="script-title">Cold approach – CMO / Head of Retail Banking</div>
+              <div class="script-subtitle">LinkedIn + Email · Góc lead quality & fraud</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge vc-finance">Finance</span>
+            <span class="badge badge-red">C-level</span>
+            <span class="script-chevron">▼</span>
+          </div>
+        </div>
+        <div class="script-body">
+          <div class="touchpoint-block">
+            <div class="tp-label"><span class="tp-channel vc-finance">LinkedIn InMail</span><span class="tp-timing">Tuần 1 · Touchpoint 1</span></div>
+            <div style="display:flex;align-items:flex-start;gap:8px">
+              <div class="script-bubble amber-left" style="flex:1">Anh [Tên] thân mến,
+
+Câu hỏi thẳng thắn: Tỷ lệ lead ảo (bot/fake form submission) trong campaign digital của [Brand] hiện tại là bao nhiêu?
+
+Với hầu hết financial brands tại Việt Nam, con số này đang ở mức 25–40% – nghĩa là 1/4 đến 1/3 budget đang đốt vào số không.
+
+Chúng tôi đã xây một layer verify lead real-time trước khi chúng vào CRM – giúp team sales của [Brand] tiết kiệm trung bình [X] giờ/tuần và tăng conversion từ lead sang application lên [Y]%.
+
+Tôi muốn share demo trong 15 phút. Anh có thể cho tôi lịch vào tuần này không?
+
+[Tên BD] · PMAX</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="script-card" data-tags="finance approach email digital manager">
+        <div class="script-header" onclick="toggleScript(this)">
+          <div class="script-header-left">
+            <div class="script-icon si-finance">💳</div>
+            <div class="script-meta">
+              <div class="script-title">Cold email – Digital Marketing Manager (M-level)</div>
+              <div class="script-subtitle">Angle: CAC đang tăng, cần optimize funnel</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge vc-finance">Finance</span>
+            <span class="badge badge-amber">M-level</span>
+            <span class="script-chevron">▼</span>
+          </div>
+        </div>
+        <div class="script-body">
+          <div class="touchpoint-block">
+            <div class="tp-label"><span class="tp-channel vc-finance">Email</span><span class="tp-timing">Tuần 1 · Touchpoint 1–2</span></div>
+            <div style="display:flex;align-items:flex-start;gap:8px">
+              <div class="script-bubble amber-left" style="flex:1">Subject: CAC Finance đang tăng – đây là cách [Brand tương tự] đã fix
+
+Hi [Tên],
+
+CAC trong ngành finance VN đang tăng 20–35% YoY theo data từ các brands mình đang làm việc. Và phần lớn không phải do ad costs tăng – mà do funnel mid-stage đang bị rò rỉ.
+
+Mình vừa giúp một [bank/fintech/insurance] tăng lead-to-application rate từ [X]% lên [Y]% trong 10 tuần – bằng cách rebuild phần remarketing và qualify lead trước khi đưa cho sales.
+
+Bạn có muốn mình share case study + framework không? 20' call hoặc mình send deck, tuỳ bạn.
+
+[Tên BD] · PMAX · [link lịch]</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="script-card" data-tags="finance nurture e-level content">
+        <div class="script-header" onclick="toggleScript(this)">
+          <div class="script-header-left">
+            <div class="script-icon si-finance">💳</div>
+            <div class="script-meta">
+              <div class="script-title">Nurture – Digital Executive / Coordinator (E-level)</div>
+              <div class="script-subtitle">Share template brief + escalation hook</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge vc-finance">Finance</span>
+            <span class="badge badge-green">Nurture</span>
+            <span class="script-chevron">▼</span>
+          </div>
+        </div>
+        <div class="script-body">
+          <div class="touchpoint-block">
+            <div class="tp-label"><span class="tp-channel vc-finance">Zalo / Email</span><span class="tp-timing">Tuần 2–3</span></div>
+            <div style="display:flex;align-items:flex-start;gap:8px">
+              <div class="script-bubble amber-left" style="flex:1">Hi [Tên],
+
+Mình share bạn brief template chuyên cho finance campaigns – có sẵn section compliance checklist và lead quality requirements để trình lên manager dễ hơn.
+
+[Link brief template]
+
+Nếu bạn muốn mình pre-fill phần benchmark (CPL benchmark theo product type: thẻ tín dụng / vay cá nhân / bảo hiểm) thì nhắn mình – mình gửi lại trong hôm nay.
+
+Bạn đang plan campaign cho Q[X] không?
+
+[Tên BD]</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="script-card" data-tags="finance convert brief call">
+        <div class="script-header" onclick="toggleScript(this)">
+          <div class="script-header-left">
+            <div class="script-icon si-finance">💳</div>
+            <div class="script-meta">
+              <div class="script-title">Brief call – Finance LeadGen (Full funnel)</div>
+              <div class="script-subtitle">Bank / Fintech / Insurance · Thu thập brief chuẩn</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge vc-finance">Finance</span>
+            <span class="badge badge-amber">Brief Call</span>
+            <span class="script-chevron">▼</span>
+          </div>
+        </div>
+        <div class="script-body">
+          <div class="touchpoint-block">
+            <div class="tp-label"><span class="tp-channel vc-finance">Brief Call · 60 phút</span></div>
+            <div class="script-bubble amber-left">PRODUCT & OBJECTIVE:
+• "Product nào đang focus: thẻ tín dụng, vay cá nhân, bảo hiểm, hay investment product?"
+• "KPI chính: số application, số approved, hay revenue from activated accounts?"
+• "Conversion rate hiện tại từ lead → application → approval là bao nhiêu?"
+
+LEAD QUALITY:
+• "Tỷ lệ lead không hợp lệ (wrong info, trùng, fraud) hiện tại ước tính bao nhiêu %?"
+• "CRM hiện tại là gì? Sales team phản hồi về chất lượng lead như thế nào?"
+• "Có scoring model cho lead không, hay xử lý manual?"
+
+COMPLIANCE:
+• "Có hạn chế nào về nội dung quảng cáo từ phía Ngân hàng Nhà nước / công ty mẹ không?"
+• "Sản phẩm có yêu cầu disclaimer đặc biệt nào không?"
+
+BUDGET & CHANNELS:
+• "Budget digital/tháng hiện tại là bao nhiêu? Split giữa các channel?"
+• "Channel nào đang deliver CPL tốt nhất? Vấn đề chính ở đâu?"
+• "Timeline launch và target volume leads/tháng là bao nhiêu?"</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ REAL ESTATE ============ -->
+    <div class="script-section" data-vertical="realestate">
+      <div class="script-section-title"><span class="badge vc-real">Real Estate</span> &nbsp;· Qualified lead (đặt cọc) · Developer branding · Project launch</div>
+
+      <div class="script-card" data-tags="realestate approach linkedin cco cmo">
+        <div class="script-header" onclick="toggleScript(this)">
+          <div class="script-header-left">
+            <div class="script-icon si-real">🏢</div>
+            <div class="script-meta">
+              <div class="script-title">Cold approach – CEO/CCO Developer / Marketing Director</div>
+              <div class="script-subtitle">LinkedIn · Góc qualified lead, không phải volume</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge vc-real">Real Estate</span>
+            <span class="badge badge-red">C-level</span>
+            <span class="script-chevron">▼</span>
+          </div>
+        </div>
+        <div class="script-body">
+          <div class="touchpoint-block">
+            <div class="tp-label"><span class="tp-channel vc-real">LinkedIn InMail</span><span class="tp-timing">Tuần 1 · Touchpoint 1</span></div>
+            <div style="display:flex;align-items:flex-start;gap:8px">
+              <div class="script-bubble purple-left" style="flex:1">Anh [Tên] thân mến,
+
+Trong bối cảnh thị trường hiện tại, câu hỏi không còn là "có bao nhiêu leads" – mà là "leads nào thực sự đặt cọc."
+
+Chúng tôi vừa giúp [Developer tương tự] giảm 60% thời gian sales team đang waste vào leads không đủ điều kiện – bằng cách rebuild toàn bộ funnel từ targeting cho đến lead qualification trước khi vào CRM.
+
+Kết quả: cost per qualified lead (người đã xem dự án + có tài chính) giảm [X]%, trong khi volume đặt cọc tăng.
+
+Tôi muốn share cách làm trong 20 phút. Dự án [tên dự án của họ nếu biết] có phù hợp để apply không?
+
+[Tên BD] · PMAX</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+            <div class="script-note">💡 Luôn mention project cụ thể của họ nếu biết. Cho thấy mình đã research.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="script-card" data-tags="realestate approach email marketing director">
+        <div class="script-header" onclick="toggleScript(this)">
+          <div class="script-header-left">
+            <div class="script-icon si-real">🏢</div>
+            <div class="script-meta">
+              <div class="script-title">Cold email – Marketing Director (M-level)</div>
+              <div class="script-subtitle">Trước mùa launch Q[X] · Brief call request</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge vc-real">Real Estate</span>
+            <span class="badge badge-amber">M-level</span>
+            <span class="script-chevron">▼</span>
+          </div>
+        </div>
+        <div class="script-body">
+          <div class="touchpoint-block">
+            <div class="tp-label"><span class="tp-channel vc-real">Email</span><span class="tp-timing">Tháng 3–5 hoặc 9–10 · Trước launch</span></div>
+            <div style="display:flex;align-items:flex-start;gap:8px">
+              <div class="script-bubble purple-left" style="flex:1">Subject: [Tên dự án] launch digital – benchmark Real Estate Q[X]
+
+Hi [Tên],
+
+Mình là [BD Name] từ PMAX – agency đang làm digital campaign cho một số dự án bất động sản trong khu vực [area tương tự / phân khúc tương tự].
+
+Mình thấy [Công ty / Developer] đang chuẩn bị launch [dự án / phase mới]. Mình có benchmark về CPL và qualified lead rate cho phân khúc [loại BĐS] – attach đây.
+
+Câu hỏi nhanh: Bạn đang tối ưu metric nào nhất cho launch này – lead volume, lead quality, hay showroom traffic?
+
+Nếu relevant, mình có thể book 30' brief call để share thêm approach. Link lịch: [link]
+
+[Tên BD] · PMAX</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="script-card" data-tags="realestate nurture post-launch trigger">
+        <div class="script-header" onclick="toggleScript(this)">
+          <div class="script-header-left">
+            <div class="script-icon si-real">🏢</div>
+            <div class="script-meta">
+              <div class="script-title">Nurture – Sau launch (performance review trigger)</div>
+              <div class="script-subtitle">M-level · 4–6 tuần sau khi campaign đang chạy</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge vc-real">Real Estate</span>
+            <span class="badge badge-green">Nurture</span>
+            <span class="script-chevron">▼</span>
+          </div>
+        </div>
+        <div class="script-body">
+          <div class="touchpoint-block">
+            <div class="tp-label"><span class="tp-channel vc-real">Email / LinkedIn</span><span class="tp-timing">4–6 tuần sau khi campaign đang chạy</span></div>
+            <div style="display:flex;align-items:flex-start;gap:8px">
+              <div class="script-bubble purple-left" style="flex:1">Hi [Tên],
+
+Mình thấy [dự án] đang trong giai đoạn [launch/mở bán]. Với các dự án cùng phân khúc, sau 4–6 tuần chạy thường là thời điểm hay gặp vấn đề về:
+• Lead nhiều nhưng chất lượng thấp dần (fatigue audience)
+• Retargeting pool chưa được tận dụng tốt
+• CPA bắt đầu tăng vì creative burn out
+
+Mình có vài case study về cách giải quyết từng điểm trên – nếu bạn muốn mình gửi qua hoặc 20' discuss, mình available.
+
+[Tên BD]</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="script-card" data-tags="realestate convert brief call project">
+        <div class="script-header" onclick="toggleScript(this)">
+          <div class="script-header-left">
+            <div class="script-icon si-real">🏢</div>
+            <div class="script-meta">
+              <div class="script-title">Brief call – Real Estate Project Launch</div>
+              <div class="script-subtitle">Developer / CĐT · LeadGen + Project Brand</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge vc-real">Real Estate</span>
+            <span class="badge badge-amber">Brief Call</span>
+            <span class="script-chevron">▼</span>
+          </div>
+        </div>
+        <div class="script-body">
+          <div class="touchpoint-block">
+            <div class="tp-label"><span class="tp-channel vc-real">Brief Call · 60 phút</span></div>
+            <div class="script-bubble purple-left">PROJECT OVERVIEW:
+• "Dự án [tên] ở giai đoạn nào – pre-launch, launch, hay bán hàng liên tục?"
+• "Phân khúc: giá bán/căn trung bình là bao nhiêu? Target buyer profile là ai?"
+• "Có bao nhiêu units cần bán trong [thời gian]? Mục tiêu đặt cọc là bao nhiêu/tháng?"
+
+LEAD QUALITY DEFINITION:
+• "Bạn định nghĩa 'qualified lead' là gì? (đã xem project, có pre-approval tài chính, đã gặp sales?)"
+• "Hiện tại tỷ lệ lead → đặt cọc là bao nhiêu? Bottleneck ở đâu?"
+• "Sales team đang xử lý leads như thế nào? CRM nào đang dùng?"
+
+CURRENT DIGITAL SETUP:
+• "Đang chạy với agency nào? Phần nào muốn improve hoặc thay thế?"
+• "Landing page / microsite hiện tại có chuyển đổi tốt không?"
+• "Bạn có retargeting pool không (website visitor, event attendee, database)?"
+
+BUDGET & DECISION:
+• "Budget digital cho launch campaign là bao nhiêu? Monthly hay per-project?"
+• "Ngoài bạn, ai còn tham gia quyết định chọn agency?"
+• "Timeline kick-off là khi nào? Có hard deadline nào không?"</div>
+              <button class="copy-btn" onclick="copyScript(this)">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end scripts-container -->
+</div>
+
+<!-- ========== VERTICAL OVERVIEW ========== -->
+<div id="page-vertical" class="page">
+  <div class="page-title">Playbook theo Vertical</div>
+  <div class="page-desc">Pain point · PMAX fit · Mùa approach · Level ưu tiên</div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'vert','auto')">Automotive</button>
+    <button class="tab-btn" onclick="switchTab(this,'vert','fmcg')">FMCG</button>
+    <button class="tab-btn" onclick="switchTab(this,'vert','health')">Healthcare</button>
+    <button class="tab-btn" onclick="switchTab(this,'vert','finance')">Finance</button>
+    <button class="tab-btn" onclick="switchTab(this,'vert','real')">Real Estate</button>
+  </div>
+
+  <div id="vert-auto" class="tab-panel active">
+    <div class="card">
+      <div class="row-list">
+        <div class="row-item"><span class="row-label">Pain point</span><span class="row-val">Test drive lead volume thấp · CPA cao · Showroom traffic giảm · Cạnh tranh China brand (BYD, GWM, GAC)</span></div>
+        <div class="row-item"><span class="row-label">PMAX fit</span><span class="row-val"><span class="badge badge-blue">LeadMAX</span> test drive · Performance creative EV/SUV · Retargeting showroom visitor</span></div>
+        <div class="row-item"><span class="row-label">Mùa approach</span><span class="row-val">Tháng 9–11 (launch model cuối năm) · Tháng 3–4 (mid-year refresh)</span></div>
+        <div class="row-item"><span class="row-label">Target level</span><span class="row-val"><span class="badge badge-red">CMO</span> <span class="badge badge-red">Marketing Director</span> <span class="badge badge-amber">Digital Manager</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="vert-fmcg" class="tab-panel">
+    <div class="card">
+      <div class="row-list">
+        <div class="row-item"><span class="row-label">Pain point</span><span class="row-val">TikTok Shop giảm margin · Brand building yếu · Khó đo ROAS TV + digital · NPD launch chậm awareness</span></div>
+        <div class="row-item"><span class="row-label">PMAX fit</span><span class="row-val"><span class="badge badge-purple">BrandCom</span> Total Marketing · TVC + Digital + Influencer integration · Measurement framework</span></div>
+        <div class="row-item"><span class="row-label">Mùa approach</span><span class="row-val">Tháng 10–12 (Tết campaign) · Tháng 7–8 (H2 planning) · Tháng 3–4 (post-Tết review)</span></div>
+        <div class="row-item"><span class="row-label">Target level</span><span class="row-val"><span class="badge badge-red">CMO</span> <span class="badge badge-red">Brand Director</span> <span class="badge badge-amber">Brand/Media Manager</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="vert-health" class="tab-panel">
+    <div class="card">
+      <div class="row-list">
+        <div class="row-item"><span class="row-label">Pain point</span><span class="row-val">Lead booking thấp · CPA cao · Khó target đúng nhu cầu · Compliance nội dung y tế · Cạnh tranh chuỗi phòng khám</span></div>
+        <div class="row-item"><span class="row-val"><span class="badge badge-blue">LeadMAX</span> booking · Compliant content strategy · Retargeting awareness → booking</span></div>
+        <div class="row-item"><span class="row-label">Mùa approach</span><span class="row-val">Tháng 1–2 (check-up mùa sau Tết) · Tháng 6–7 (mid-year wellness) · Q4 (planning)</span></div>
+        <div class="row-item"><span class="row-label">Target level</span><span class="row-val"><span class="badge badge-red">CEO/COO clinic</span> <span class="badge badge-amber">Marketing Manager</span> <span class="badge badge-blue">Digital Coordinator</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="vert-finance" class="tab-panel">
+    <div class="card">
+      <div class="row-list">
+        <div class="row-item"><span class="row-label">Pain point</span><span class="row-val">Lead chất lượng thấp (fraud, bot) · CAC tăng · Brand trust khó giữ · Quy định nghiêm ngặt</span></div>
+        <div class="row-item"><span class="row-label">PMAX fit</span><span class="row-val"><span class="badge badge-blue">LeadMAX</span> verified quality · Anti-fraud layer · Compliant content · Full-funnel awareness → application</span></div>
+        <div class="row-item"><span class="row-label">Mùa approach</span><span class="row-val">Tháng 1 (KH mới đầu năm) · Tháng 6–7 (mid-year push) · Tháng 10 (Q4 volume)</span></div>
+        <div class="row-item"><span class="row-label">Target level</span><span class="row-val"><span class="badge badge-red">CMO</span> <span class="badge badge-red">Head of Retail Banking</span> <span class="badge badge-amber">Digital Marketing Manager</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="vert-real" class="tab-panel">
+    <div class="card">
+      <div class="row-list">
+        <div class="row-item"><span class="row-label">Pain point</span><span class="row-val">Thị trường đóng băng · Lead volume thấp · CPA cực cao · Brand project blur · Sàn môi giới cạnh tranh nội bộ</span></div>
+        <div class="row-item"><span class="row-label">PMAX fit</span><span class="row-val"><span class="badge badge-blue">LeadMAX</span> qualified lead · <span class="badge badge-purple">BrandCom</span> project branding · ROI report minh bạch cho developer</span></div>
+        <div class="row-item"><span class="row-label">Mùa approach</span><span class="row-val">Tháng 3–5 (ấm sau Tết) · Tháng 9–10 (launch Q4) · Tháng 11 (budget planning)</span></div>
+        <div class="row-item"><span class="row-label">Target level</span><span class="row-val"><span class="badge badge-red">CEO/CCO Developer</span> <span class="badge badge-red">Marketing Director</span> <span class="badge badge-blue">Project Marketing Exec</span></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end content -->
+</main>
+</div><!-- end app -->
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const items = document.querySelectorAll('.nav-item');
+  items.forEach(item => {
+    if (item.getAttribute('onclick') && item.getAttribute('onclick').includes("'" + id + "'")) {
+      item.classList.add('active');
+    }
+  });
+}
+
+function switchTab(btn, group, id) {
+  const parent = btn.closest('.page') || document.body;
+  const panels = parent.querySelectorAll('[id^="' + group + '-"]');
+  panels.forEach(p => p.classList.remove('active'));
+  btn.closest('.tab-bar').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const target = parent.querySelector('#' + group + '-' + id);
+  if (target) target.classList.add('active');
+  btn.classList.add('active');
+}
+
+function toggleScript(header) {
+  const card = header.closest('.script-card');
+  card.classList.toggle('open');
+}
+
+function copyScript(btn) {
+  const bubble = btn.previousElementSibling;
+  const text = bubble.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Đã copy';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋 Copy';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+function filterScripts(query) {
+  const q = query.toLowerCase();
+  document.querySelectorAll('#page-scripts .script-card').forEach(card => {
+    const tags = card.getAttribute('data-tags') || '';
+    const title = card.querySelector('.script-title')?.textContent.toLowerCase() || '';
+    const subtitle = card.querySelector('.script-subtitle')?.textContent.toLowerCase() || '';
+    const body = card.querySelector('.script-bubble')?.textContent.toLowerCase() || '';
+    const match = !q || tags.includes(q) || title.includes(q) || subtitle.includes(q) || body.includes(q);
+    card.style.display = match ? '' : 'none';
+  });
+  document.querySelectorAll('#page-scripts .script-section').forEach(sec => {
+    const visible = [...sec.querySelectorAll('.script-card')].some(c => c.style.display !== 'none');
+    sec.style.display = visible ? '' : 'none';
+  });
+}
+
+// Auto-open first script in each section (only affects open state, CSS scopes visibility)
+document.querySelectorAll('#page-scripts .script-section').forEach(sec => {
+  const first = sec.querySelector('.script-card');
+  if (first) first.classList.add('open');
+});
+</script>
+</body>
+</html>
